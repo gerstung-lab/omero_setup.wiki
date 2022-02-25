@@ -58,5 +58,10 @@ DID=$(omero obj new Dataset name=new-directory)
 omero import -d $DID -transfer=ln_s <directory/file>
 ``` 
 
+## **Postgres Database**
+###### **Useful commands**
+
+..._work in progress_
+
 ## **Further reading**
 In case of any troubleshooting, please follow the golden resource [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html). 
