@@ -27,5 +27,23 @@ OMERO_VENV=/opt/omero/server/venv3
 export PATH=$PATH:$OMERO_VENV/bin/
 ````
 
+###### **Load the data into instance**
+To visualise the images, you need to store the data on the omero.server or create links to the original data.  
+The "classical import" is initialised from the omero.cli on the storage machine. 
+I installed the omero.cli on the worker node bsub01.lsf.dkfz.de in the following way:
+```
+cd /omics/groups/OE0606/internal/hanka
+module load anaconda3/2019.07
+bash
+conda create -n _omero-cli_ -c ome python=3.6 zeroc-ice36-python omero-py
+conda activate _omero-cli_
+
+```
+...and now you can use the _omero_ commands on the DKFZ's cluster. 
+
+```
+omero import <directory/file> -T Dataset:name:"<name>"
+```
+
 ###### **Further reading**
 In case of any troubleshooting, please follow the golden resource [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html). 
