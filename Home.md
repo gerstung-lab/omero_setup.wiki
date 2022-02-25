@@ -50,7 +50,7 @@ The 'classical way' is to copy your data into the server. Mind the storage volum
 omero import <directory/file> -T Dataset:name:"<name>"
 ```
 
-###### **In-place import **
+###### **In-place import**
 The preferred way is to create soft/hard links to the stored files. You need the [write access](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/in-place-import.html) to the /OMERO/ManagedRepository on the omero.server. 
 
 ```
