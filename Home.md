@@ -51,17 +51,39 @@ omero import <directory/file> -T Dataset:name:"<name>"
 ```
 
 ###### **In-place import**
-The preferred way is to create soft/hard links to the stored files. You need the [write access](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/in-place-import.html) to the /OMERO/ManagedRepository on the omero.server. 
+The preferred way is to create soft/hard links to the stored files. You need the [write access](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/in-place-import.html) to the /OMERO/ManagedRepository on the omero.server.
+and setting umask must be set to 002. 
 
 ```
 DID=$(omero obj new Dataset name=new-directory)
 omero import -d $DID -transfer=ln_s <directory/file>
 ``` 
 
+
 ## **Postgres Database**
 ###### **Useful commands**
 
 ..._work in progress_
+
+ 
+
+## **Group and Users Management**
+###### **Concept of the Groups**
+The OMERO introduces its own user, groups and permission system. 
+The permission system in OMERO is designed in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf):
+Access to a specific image is changed by placing the image in a group with different permissions. In this way, OMERO separates the permissions and access state of the data from the data itself. 
+• A user always has unlimited access to his or her data, regardless of the permissions on the Group that holds the data. Permissions only specify how Group members can access and use data owned by other members of a Group. 
+• There is no limit to the number of Groups a user can join and no links between data in different Groups.
+
+###### **Concept of the Groups**
+A user can be added by two ways. 
+
+The user and groups are visible in the omero shell or omero.web GUI. 
+
+
+## **Notes**
+###### **Changes on the OMERO service**
+The OMERO.server can be access (i) by logging into the docker container, (ii) login to the server from the omero.cli, (iii) from the omero.web GUI. Each of the possibilities implies a different set of changes. 
 
 ## **Further reading**
 In case of any troubleshooting, please follow the golden resource [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html). 
