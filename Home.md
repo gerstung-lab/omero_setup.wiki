@@ -3,6 +3,9 @@ OMERO is a general, fairly colloquial and universally-used term for an imaging p
 
 ## Architecture design at DKFZ
 _work in progress - paste here a diagram from Lucidchart_
+### Internal vs. external users
+It is an open question, how to grant the access to image database for external users. This discussion burns in the OMERO community. 
+I incline to the solution that two servers shall be installed for the group's needs, one under the DKFZ's VPN and one behind the firewall. The implementation must be supervised by Claudia Galuschka (ITCF) and coordinated by Christian Schmidt.   
 
 ## OMERO installations
 The guide describes how to install OMERO in OpenStack VMs provided by DKFZ. It is not meant to be transferable to other environments. 
@@ -118,15 +121,12 @@ In my VM, I found them as:
 The docker creates a 'local' copy in the directory /var/lib/postgresql/data.
 (Docker keeps the copies of volumes here. If you wonder, why the size considerably grows, you might find useful the command...)
 
- 
-
-
-
-
+## **Annotations** 
+_work in progress - which format are they stored in?_
 
 ## **OME Docs**
 The golden resource for all information about OMERO services is [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html). The docs.openmicroscopy.org was established and has been maintained by the OME Team. If you get lost there, don't panic, I did too. 
-[The OME Guide](https://omero-guides.readthedocs.io/en/latest/index.html) serves as a cookbook for using the OMERO CLI and omero.web graphical interface. A lot of useful developers' notes are hidden in the README.md files, my favourite is <omero.server-docker-container>/opt/setup/roles/ome.omero_server/README.md.     
+[The OME Guide](https://omero-guides.readthedocs.io/en/latest/index.html) serves as a cookbook for using the OMERO CLI and omero.web graphical interface. A lot of useful developers' notes are hidden in the README.md files, my favourite was <omero.server-docker-container>/opt/setup/roles/ome.omero_server/README.md.     
 
 ## **Image.forum.sc**
 The Image Forum offers lots of hints with known OMERO errors. You catch here the people from OME Team, namely omero software architect Josh Moore, or developers Sebastien Besson and Petr Walcyzsko.
