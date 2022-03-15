@@ -1,5 +1,5 @@
 # OMERO SETUP
-OMERO is a general, fairly colloquial and universally-used term for an imaging platform. The [OMERO initiative](https://www.openmicroscopy.org/index.html) emerged in the era of 'big data'. It traces back to 2008. It adopted a call after a reliable tool for visualisation of large images. The OMERO.server performs well when visualising images of 160 different data formats and sizes of 1-100 GB, when communicating with a few-petabytes database, or providing an access to images for hundreds of users.  
+OMERO is a general, fairly colloquial and universally-used term for an imaging platform. The [OMERO initiative](https://www.openmicroscopy.org/index.html) emerged in the era of 'big data'. It traces back to 2008. It brought up a reliable tool for visualisation of large images. The OMERO.server performs well when visualising images of 160 different data formats and sizes of 1-100 GB, when communicating with a few-petabytes database, or providing an access to images for hundreds of users.  
 
 ## Architecture design at DKFZ
 _work in progress - paste here a diagram from Lucidchart_
@@ -68,58 +68,53 @@ The prompt will ask for the Servername (i.e. IP address of the OpenStack VM), us
 The OMERO.web graphical interface enables to manage the data, group and users permissions ([The OME Guide](https://omero-guides.readthedocs.io/en/latest/introduction/docs/group-user-management.html)). The adjustments made OMERO.web are visible in the client OMERO.cli. 
 
 ## **Data Management**
-To visualise the images, you need to store the data on the omero.server or create links to the original data.  
+There are two ways how you can enrich your OMERO.Server with data. The images might be either stored on the OMERO.server, or linked to it. 
+
 #### **Data loading into the OMERO instance**
 ###### **Classical import**
 
-The "classical import" is initialised from the omero.cli on the storage machine. 
-The 'classical way' is to copy your data into the server. Mind the storage volume of your server.  
+The 'classical way' is to copy your data onto the server's storage space if enough volume is mounted to your server. Navigate to the directory  with stored data and initialised the import from the omero.cli. 
 ```
 omero import <directory/file> -T Dataset:name:"<name>"
 ```
 
 ###### **In-place import**
-The preferred way is to create soft/hard links to the stored files. You need the [write access](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/in-place-import.html) to the /OMERO/ManagedRepository on the OMERO.server.
-and setting umask must be set to 002. 
-It is recommended that you create the role "in-place importer" with [restricted admin rights](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/restricted-admins.html). 
+The preferred way is to create soft/hard links to the stored files. You need the [write access](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/in-place-import.html) to the _/OMERO/ManagedRepository_ on the OMERO.server.
+The mask (umask) must be set to 002. 
+It is recommended that you create the role "in-place importer" with [restricted admin rights](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/restricted-admins.html) within the desired group of users. 
 
-Navigate to the your data storage (@bsub01.lsf.dkfz.de: /omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/), initiate the omero CLI, log in as <importer>, define a new dataset and link your images with the server. 
+Navigate to your data storage (@bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_), initiate the omero.cli, log in to the server as <importer>, define a new dataset and create links between the server and your images. 
 ```
 DID=$(omero obj new Dataset name=new-directory)
 omero import -d $DID -transfer=ln_s <directory/file>
 ``` 
-Honestly, I was not able to set going the in-place import with current Docker container and adjusted settings. I consider to raise an issue on the [Image Forum](https://forum.image.sc/).
-
-
-## **Postgres Database**
-###### **Useful commands**
-_work in progress - to name the commands I find useful for the start_
+If the transfer of links onto the server does not work, consider raising an issue on the [Image Forum](https://forum.image.sc/).
 
  
 ## **Group and Users Management**
-###### **Concept of the Groups**
 _work in progress - an excerpt of the OME concepts_
+
+#### **Concept of Groups and Users**
 The OME Team introduces a concept of user, groups and permission systems, as published in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
 
+#### **Users and Permissions**
+_work in progress_
 
-## **The Maintenance of the OMERO.server**
-###### **The downtime of VM**
-Yes, it can happen. Nevertheless, my two OpenStack instances kept stable for six weeks, the institutional one for four months.
+## **Maintenance of OMERO.server**
+#### **The downtime of VM**
+Yes, it can happen. Nevertheless, my two OpenStack instances has been stable for six weeks, the institutional one for four months.
 
-###### **Floating IPs**
-To reach Instances from within the DKFZ Network (also works with VPN) they may have an IP from the following Range assigned: 10.128.128.0/20
-Each floating IP also has a registered hostname on the nameserver, in the form vm-aaa-bbb.cloud.dkfz-heidelberg.de. Where aaa and bbb are the 3rd and 4th Octet of the IP-Address.
-In case of a VM shuts down, create a new one and allocate to it the same floating IP. The user shall be able to reconnect to it.    
-You can request custom DNS-Aliases for a Floating IP in the Zone cloud-app.dkfz.de (eg.: my-name.cloud-app.dkfz.de). We also support wildcards Domains (*.my-name.cloud-app.dkfz.de). 
+#### **Floating IPs**
+Each OpenStack VM instance has allocated a unique floating IP. In case of a shutdown, the floating IP can be transferred between the lost and newly created VM. The user shall reconnect to the service without noticing any change. 
+Each floating IP also has a registered hostname on the nameserver, in the form vm-aaa-bbb.cloud.dkfz-heidelberg.de, where aaa and bbb are the 3rd and 4th Octet of the IP-Address. You can request custom DNS-Aliases for a Floating IP in the Zone cloud-app.dkfz.de (eg.: my-name.cloud-app.dkfz.de).
 
-###### **Updates**
-For the updates, keep your custom settings in the file xxx.omero.  
+#### **Backup**
+Once you tuned fine your docker images, you shall keep a copy of two directories: the server data directory /OMERO, and the postgress directory /var/lib/postgresql/data. 
 
-###### **Backup**
-Once you tuned fine your docker images, you shall keep a copy of two directories: the server data directory /OMERO, and the postgress directory...
-In my VM, I found them as: 
-The docker creates a 'local' copy in the directory /var/lib/postgresql/data.
-(Docker keeps the copies of volumes here. If you wonder, why the size considerably grows, you might find useful the command...)
+
+## **Postgres Database**
+#### **Useful commands**
+_work in progress - to name the commands I find useful for the start_
 
 ## **Annotations** 
 _work in progress - which format are they stored in?_
