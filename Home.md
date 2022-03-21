@@ -119,6 +119,8 @@ _work in progress - to name the commands I find useful for the start_
 ## **Annotations** 
 _work in progress - which format are they stored in?_
 
+Look for comments at [forum.image.sc](https://forum.image.sc/t/roi-annotation-format-for-omero/64630/8).
+
 ## **OME Docs**
 The golden resource for all information about OMERO services is [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html). The docs.openmicroscopy.org was established and has been maintained by the OME Team. If you get lost there, don't panic, I did too. 
 [The OME Guide](https://omero-guides.readthedocs.io/en/latest/index.html) serves as a cookbook for using the OMERO CLI and omero.web graphical interface. A lot of useful developers' notes are hidden in the README.md files, my favourite was <omero.server-docker-container>/opt/setup/roles/ome.omero_server/README.md.     
