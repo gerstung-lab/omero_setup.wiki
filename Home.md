@@ -12,8 +12,12 @@ The guide describes how to install OMERO in OpenStack VMs provided by DKFZ. It i
 
 
 ### Prerequisites
+Create a new project at the [ICFP User Portal](https://info.dkfz-heidelberg.de/itcf/UserPortal/Openstack/Antrag). 
+
 The OpenStack image Ubuntu-20.04-LTS-DKFZ was used. Recommended system settings are: RAM 16GB, vCPU >16, mounted volume >200 GiB. 
 The version OMERO 5.6.3 (as of 14.3.2022) should be considered. 
+
+
 
 The installation was accomplished using the composed docker image [docker-example-omero](https://github.com/ome/docker-example-omero) written by Sebastien Besson from the [OME Team](https://www.openmicroscopy.org/teams/). 
 
