@@ -70,9 +70,24 @@ The prompt will ask for the Servername (i.e. IP address of the OpenStack VM), us
 
 #### **OMERO.web as an administration tool**
 The OMERO.web graphical interface enables to manage the data, group and users permissions ([The OME Guide](https://omero-guides.readthedocs.io/en/latest/introduction/docs/group-user-management.html)). The adjustments made OMERO.web are visible in the client OMERO.cli. 
+I am offering you some of my favourite commands. 
+```
+omero admin diagnostics
+```
 
+```
+omero user list
+```
+
+```
+omero group list
+```
+```
+docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s ubuntu@localhost /PATH/
+```
 ## **Data Management**
 There are two ways how you can enrich your OMERO.Server with data. The images might be either stored on the OMERO.server, or linked to it. 
+
 
 #### **Data loading into the OMERO instance**
 ###### **Classical import**
