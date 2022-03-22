@@ -120,6 +120,20 @@ Once you tuned fine your docker images, you shall keep a copy of two directories
 #### **Useful commands**
 _work in progress - to name the commands I find useful for the start_
 
+
+```
+docker exec -it -u postgres <container-ID> /bin/bash
+```
+password: postgres
+```
+psql -V
+```
+[postgres docs](https://www.postgresql.org/docs/current/index.html)
+
+## **OMERO for external collaboration**
+The access of external parties to internally stored data is an open question.  The OpenStack instances are available for internal users as default.  
+An another option could be to install the server in the VMs of VMware. DKFZ should be able to provide VMware's VMs to you, please liaise with ITCF.  
+
 ## **Annotations** 
 _work in progress - which format are they stored in?_
 
