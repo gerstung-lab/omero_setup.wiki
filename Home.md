@@ -146,9 +146,13 @@ docker exec -it -u postgres <container-ID> /bin/bash
 ```
 password: postgres
 ```
-psql -V
+psql -U omero
 ```
-[postgres docs](https://www.postgresql.org/docs/current/index.html)
+You can get the description of tables, groups, views, schemas by: `\h`, `\d`, `\dg`, `\dt`, `\du`, `\dv`, `\copy [FILE]`. 
+
+For more details, please refer to the [postgres docs](https://www.postgresql.org/docs/current/index.html).
+
+
 
 ## **OMERO for external collaboration**
 The access of external parties to internally stored data is an open question.  The OpenStack instances are available for internal users as default.  
