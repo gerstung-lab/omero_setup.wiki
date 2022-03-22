@@ -74,6 +74,9 @@ I am offering you some of my favourite commands.
 ```
 omero admin diagnostics
 ```
+```
+omero admin restart
+```
 
 ```
 omero user list
@@ -81,6 +84,12 @@ omero user list
 
 ```
 omero group list
+```
+```
+omero fs images
+```
+```
+omero config get
 ```
 ```
 docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s ubuntu@localhost /PATH/
@@ -133,6 +142,17 @@ Each floating IP also has a registered hostname on the nameserver, in the form v
 #### **Backup**
 Once you tuned fine your docker images, you shall keep a copy of two directories: the server data directory /OMERO, and the postgress directory /var/lib/postgresql/data. 
 
+Docker creates automatic copies of the containers' content at the local machine in the directory _/var/lib/docker/_,  _var/lib/docker/volumes/docker-example-omero_omero/_data/ManagedRepository/_ resp. The directory size might rise infinitively if you keep old docker volumes or images. You can clean up the unused Docker volumes and images by:
+```
+docker system prune
+```
+or step-wise
+```
+docker image prune -a
+docker container ps -a
+docker container prune
+docker network prune
+```
 
 ## **Postgres Database**
 #### **Useful commands**
