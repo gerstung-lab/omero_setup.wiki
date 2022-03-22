@@ -108,6 +108,9 @@ _work in progress_
 #### **The downtime of VM**
 Yes, it can happen. Nevertheless, my two OpenStack instances has been stable for six weeks, the institutional one for four months.
 
+#### **The downtime of Docker containers**
+The Docker daemon might accidentally disappear, what causes the breakdown of the containers. You can [live-restore](https://docs.docker.com/config/containers/live-restore/) the containers by restarting them.
+
 #### **Floating IPs**
 Each OpenStack VM instance has allocated a unique floating IP. In case of a shutdown, the floating IP can be transferred between the lost and newly created VM. The user shall reconnect to the service without noticing any change. 
 Each floating IP also has a registered hostname on the nameserver, in the form vm-aaa-bbb.cloud.dkfz-heidelberg.de, where aaa and bbb are the 3rd and 4th Octet of the IP-Address. You can request custom DNS-Aliases for a Floating IP in the Zone cloud-app.dkfz.de (eg.: my-name.cloud-app.dkfz.de).
