@@ -145,8 +145,7 @@ docker network prune
 
 ## **Postgres Database**
 #### **Useful commands**
-_work in progress - to name the commands I find useful for the start_
-
+The OMERO server requires a connection to the postgres database. It is automatically setup when docker-compose image is launched.   
 
 ```
 docker exec -it -u postgres <container-ID> /bin/bash
@@ -167,8 +166,8 @@ The access of external parties to internally stored data is an open question.  T
 An another option could be to install the server in the VMs of VMware. DKFZ should be able to provide VMware's VMs to you, please liaise with ITCF.  
 
 ## **Annotations** 
-_work in progress - which format are they stored in?_
-
+The annotations are stored in the postgres database. 
+The images might be annonated using [QuPath](https://omero-guides.readthedocs.io/en/latest/qupath/docs/qupath.html#save-detection-rois-using-ome-omero-roitool), a desktop program developed for digital pathology. 
 Look for comments at [forum.image.sc](https://forum.image.sc/t/roi-annotation-format-for-omero/64630/8) and the package [ezomero](https://github.com/TheJacksonLaboratory/ezomero).
 
 ## **OME Docs**
