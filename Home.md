@@ -2,21 +2,20 @@
 OMERO is a general, fairly colloquial and universally-used term for an imaging platform. The [OMERO initiative](https://www.openmicroscopy.org/index.html) emerged in the era of 'big data'. It traces back to 2008. It brought up a reliable tool for visualisation of large images. The OMERO.server performs well when visualising images of 160 different data formats and sizes of 1-100 GB, when communicating with a few-petabytes database, or providing an access to images for hundreds of users.  
 
 ## Architecture design at DKFZ
-_work in progress - paste here a diagram from Lucidchart_
+
 ### Internal vs. external users
-It is an open question, how to grant the access to image database for external users. This discussion burns in the OMERO community. 
-I incline to the solution that two servers shall be installed for the group's needs, one under the DKFZ's VPN and one behind the firewall. The implementation must be supervised by Claudia Galuschka (ITCF) and coordinated by Christian Schmidt.   
+There has been on on-going discussion how to enable external users to access the data stored at DKFZ's internal datacenters. 
+I incline to the solution that two servers shall be installed for the group's needs, one under the DKFZ's VPN and one behind the firewall. It is possible to use the VMs under Openstack or VMware. The implementation must be supervised by Claudia Galuschka (ITCF) and coordinated by Christian Schmidt.   
 
 ## OMERO installations
 The guide describes how to install OMERO in OpenStack VMs provided by DKFZ. It is not meant to be transferable to other environments. 
 
 
 ### Prerequisites
+I started the VMs of Openstack. You might think about using VMware too. 
 Create a new project at the [ITCF User Portal](https://info.dkfz-heidelberg.de/itcf/UserPortal/Openstack/Antrag). 
-
-The OpenStack image Ubuntu-20.04-LTS-DKFZ was used. Recommended system settings are: RAM 16GB, vCPU >16, mounted volume >200 GiB. 
+Select an appropriate OpenStack image (i.e. Ubuntu-20.04-LTS-DKFZ). Recommended system settings are: RAM 16GB, vCPU >16, mounted volume >200 GiB. 
 The version OMERO 5.6.3 (as of 14.3.2022) should be considered. 
-
 
 
 The installation was accomplished using the composed docker image [docker-example-omero](https://github.com/ome/docker-example-omero) written by Sebastien Besson from the [OME Team](https://www.openmicroscopy.org/teams/). 
@@ -100,15 +99,9 @@ omero import -d $DID -transfer=ln_s <directory/file>
 ``` 
 If the transfer of links onto the server does not work, consider raising an issue on the [Image Forum](https://forum.image.sc/).
 
- 
-## **Group and Users Management**
-_work in progress - an excerpt of the OME concepts_
 
 #### **Concept of Groups and Users**
 The OME Team introduces a concept of user, groups and permission systems, as published in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
-
-#### **Users and Permissions**
-_work in progress_
 
 ## **Maintenance of OMERO.server**
 #### **The downtime of VM**
