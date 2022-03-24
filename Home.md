@@ -1,10 +1,10 @@
 # OMERO SETUP
-OMERO is a general, fairly colloquial and universally-used term for an imaging platform. The [OMERO initiative](https://www.openmicroscopy.org/index.html) emerged in the era of 'big data'. It traces back to 2008. It brought up a reliable tool for visualisation of large images. The OMERO.server performs well when visualising images of 160 different data formats and sizes of 1-100 GB, when communicating with a few-petabytes database, or providing an access to images for hundreds of users.  
+OMERO is a general, fairly colloquial and universally-used term for an imaging platform. The [OMERO initiative](https://www.openmicroscopy.org/index.html) traces back to 2008, the era of first 'big data' solutions. OMERO addresses the problematics of visualisation of large images. The OMERO.server performs well when handling images of 160 different data formats and sizes of 1-100 GB, when communicating with a few-petabytes database, or when providing an access to images for hundreds of users.  
 
 ## Architecture design at DKFZ
 
 ### Internal vs. external users
-There has been on on-going discussion how to enable external users to access the data stored at DKFZ's internal datacenters. 
+There has been on ongoing discussion how to enable external users to access the data stored at DKFZ's internal datacenters. 
 I incline to the solution that two servers shall be installed for the group's needs, one under the DKFZ's VPN and one behind the firewall. It is possible to use the VMs under Openstack or VMware. The implementation must be supervised by Claudia Galuschka (ITCF) and coordinated by Christian Schmidt.   
 
 ## OMERO installations
