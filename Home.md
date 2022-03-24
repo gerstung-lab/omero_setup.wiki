@@ -18,7 +18,7 @@ Select an appropriate OpenStack image (i.e. Ubuntu-20.04-LTS-DKFZ) with recommen
 The version OMERO 5.6.3 (as of 14.3.2022) should be considered. 
 
 
-The installation was accomplished using the composed docker image [docker-example-omero](https://github.com/ome/docker-example-omero) written by Sebastien Besson from the [OME Team](https://www.openmicroscopy.org/teams/). 
+The installation was accomplished using the composed docker image [docker-example-omero](https://github.com/ome/docker-example-omero) written by JOsh Moore from the [OME Team](https://www.openmicroscopy.org/teams/). 
 
 The _docker-compose_ image includes three other images: 
 * omero-server,
