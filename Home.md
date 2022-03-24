@@ -118,23 +118,23 @@ Each import creates new directories in the _/OMERO/ManagedRepository/_ folder. A
 
 ## **Maintenance of OMERO.server**
 #### **The downtime of VM**
-Yes, it can happen. Nevertheless, my two OpenStack instances has been stable for six weeks, the institutional one for four months.
+Yes, it can happen. Nevertheless, my two OpenStack instances were stable for seven weeks, the institutional one for four months.
 
 #### **The downtime of Docker containers**
 The Docker daemon might accidentally disappear, what causes the breakdown of the containers. You can [live-restore](https://docs.docker.com/config/containers/live-restore/) the containers by restarting them.
 
 #### **Floating IPs**
-Each OpenStack VM instance has allocated a unique floating IP. In case of a shutdown, the floating IP can be transferred between the lost and newly created VM. The user shall reconnect to the service without noticing any change. 
-Each floating IP also has a registered hostname on the nameserver, in the form vm-aaa-bbb.cloud.dkfz-heidelberg.de, where aaa and bbb are the 3rd and 4th Octet of the IP-Address. You can request custom DNS-Aliases for a Floating IP in the Zone cloud-app.dkfz.de (eg.: my-name.cloud-app.dkfz.de).
+Each OpenStack VM gets allocated a unique Floating IP. In case of a shutdown, the Floating IP can be transferred between the lost and newly created VM. A user shall reconnect to the service using the same IP address without noticing any change. 
+Each Floating IP also has a registered hostname on the nameserver, in the form vm-aaa-bbb.cloud.dkfz-heidelberg.de, where aaa and bbb are the 3rd and 4th Octet of the IP-Address. You can request custom DNS-Aliases for a Floating IP in the Zone cloud-app.dkfz.de (eg.: my-name.cloud-app.dkfz.de).
 
 #### **Backup**
-Once you tuned fine your docker images, you shall keep a copy of two directories: the server data directory /OMERO, and the postgress directory /var/lib/postgresql/data. 
+You shall keep a copy of fine-tuned Dockr-compose image, the server data directory /OMERO, and the postgres directory /var/lib/postgresql/data. 
 
-Docker creates automatic copies of the containers' content at the local machine in the directory _/var/lib/docker/_,  _var/lib/docker/volumes/docker-example-omero_omero/_data/ManagedRepository/_ resp. The directory size might rise infinitively if you keep old docker volumes or images. You can clean up the unused Docker volumes and images by:
+Docker copies automatically the containers' content to the directory _/var/lib/docker/_,  _var/lib/docker/volumes/docker-example-omero_omero/_data/ManagedRepository/_ resp. at the local machine. The size of the directory _/var/lib/docker/_ might rise infinitively. You can clean up the unused Docker volumes and images by:
 ```
 docker system prune
 ```
-or step-wise
+or step-wise.
 ```
 docker image prune -a
 docker container ps -a
@@ -144,34 +144,37 @@ docker network prune
 
 ## **Postgres Database**
 #### **Useful commands**
-The OMERO server requires a connection to the postgres database. It is automatically setup when docker-compose image is launched.   
+The OMERO server requires a connection to the postgres database. It is setup automatically when docker-compose image is launched. 
+The database can be found in a separate Docker container (password: postgres).  
 
 ```
 docker exec -it -u postgres <container-ID> /bin/bash
 ```
-password: postgres
+The omero layer is sourced by:
 ```
 psql -U omero
 ```
 You can get the description of tables, groups, views, schemas by: `\h`, `\d`, `\dg`, `\dt`, `\du`, `\dv`, `\copy [FILE]`. 
 
-I liked to query the database with: `\d annotation;` and `select id, discriminator, ns, textValue, file from annotation;`. 
+I liked to query the database with: `\d annotation;` or `select id, discriminator, ns, textValue, file from annotation;`. 
 For more details, please refer to the [postgres docs](https://www.postgresql.org/docs/current/index.html).
 
 
 
-## **OMERO for external collaboration**
-The access of external parties to internally stored data is an open question.  The OpenStack instances are available for internal users as default.  
-An another option could be to install the server in the VMs of VMware. DKFZ should be able to provide VMware's VMs to you, please liaise with ITCF.  
 
-## **Annotations** 
-The annotations are stored in the postgres database. 
-The images might be annonated using [QuPath](https://omero-guides.readthedocs.io/en/latest/qupath/docs/qupath.html#save-detection-rois-using-ome-omero-roitool), a desktop program developed for digital pathology. 
-Look for comments at [forum.image.sc](https://forum.image.sc/t/roi-annotation-format-for-omero/64630/8) and the package [ezomero](https://github.com/TheJacksonLaboratory/ezomero).
+
+
+## **Annotations in OMERO** 
+If a user creates a ROI / annotation in OMERO.web, it is stored in the postgres database.
+For tips how to work with annotations, look for comments at [forum.image.sc](https://forum.image.sc/t/roi-annotation-format-for-omero/64630/8) and the package [ezomero](https://github.com/TheJacksonLaboratory/ezomero).
+
+## **Annotations in QuPath** 
+An another way, how to annotate the images, might be using the program [QuPath](https://omero-guides.readthedocs.io/en/latest/qupath/docs/qupath.html#save-detection-rois-using-ome-omero-roitool). QuPath was developed for digital pathology, it can visualise the images when OMERO urls are provided to it. 
+
 
 ## **OME Docs**
-The golden resource for all information about OMERO services is [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html). The docs.openmicroscopy.org was established and has been maintained by the OME Team. If you get lost there, don't panic, I did too. 
-[The OME Guide](https://omero-guides.readthedocs.io/en/latest/index.html) serves as a cookbook for using the OMERO CLI and omero.web graphical interface. A lot of useful developers' notes are hidden in the README.md files, my favourite was <omero.server-docker-container>/opt/setup/roles/ome.omero_server/README.md.     
+The golden resource for all information about OMERO services is the manual [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/unix/server-installation.html) compiled and maintained by the OME Team. If you get lost there, don't panic, I did too. 
+[The OME Guide](https://omero-guides.readthedocs.io/en/latest/index.html) serves as a cookbook for using OMERO.cli and the graphical interface of OMERO.web. Lastly, A lot of useful developers' notes are hidden in the README.md files of the OMERO.server, my favourite was <omero.server-docker-container>/opt/setup/roles/ome.omero_server/README.md.     
 
 ## **Image.forum.sc**
-The Image Forum offers lots of hints with known OMERO errors. You catch here the people from OME Team, namely omero software architect Josh Moore, or developers Sebastien Besson and Petr Walcyzsko. In case if needed, consider raising an issue on the [Image Forum](https://forum.image.sc/), such as [Docker and in-place import](https://forum.image.sc/t/docker-image-for-in-place-import/64743/2).
+The Image Forum offers troubleshooting with known OMERO issues. You can catch there people from the OME Team, namely OMERO software architect Josh Moore, developers Sebastien Besson and Petr Walcyzsko. 
