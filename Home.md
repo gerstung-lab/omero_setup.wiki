@@ -4,7 +4,7 @@ OMERO is a general, fairly colloquial and universally-used term for an imaging p
 ## Architecture design at DKFZ
 
 ### Internal vs. external users
-There has been on ongoing discussion how to enable external users to access the data stored at DKFZ's internal datacenters. 
+There has been on ongoing discussion how to enable to external users the access to DKFZ-internally stored data.
 I incline to the solution that two servers shall be installed for the group's needs, one under the DKFZ's VPN and one behind the firewall. It is possible to use the VMs under Openstack or VMware. The implementation must be supervised by Claudia Galuschka (ITCF) and coordinated by Christian Schmidt.   
 
 ## OMERO installations
