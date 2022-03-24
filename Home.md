@@ -13,8 +13,8 @@ The guide describes how to install OMERO in OpenStack VMs provided by DKFZ. It i
 
 
 ### Prerequisites
-Create a new project at the [ITCF User Portal](https://info.dkfz-heidelberg.de/itcf/UserPortal/Openstack/Antrag). 
-Select an appropriate OpenStack image (i.e. Ubuntu-20.04-LTS-DKFZ). Recommended system settings are: RAM 16GB, vCPU >16, mounted volume >200 GiB. 
+Create a new project in the [ITCF User Portal](https://info.dkfz-heidelberg.de/itcf/UserPortal/Openstack/Antrag). 
+Select an appropriate OpenStack image (i.e. Ubuntu-20.04-LTS-DKFZ) with recommended system settings: RAM 16GB, vCPU >16, mounted volume >200 GiB. 
 The version OMERO 5.6.3 (as of 14.3.2022) should be considered. 
 
 
