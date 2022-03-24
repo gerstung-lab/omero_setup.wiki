@@ -37,23 +37,23 @@ The installation itself is straightforward. Nevertheless, custom adjustments mig
 ## **OMERO Administration**
 #### **Communication with OMERO**
 Three interfaces are offered by the OME Team to administrate OMERO services. 
-The OMERO.server can be access (i) by logging into the docker container, (ii) login to the server from the omero.cli, (iii) administrating data, users and group management via OMERO.web. Using  implies a different approach. 
+The OMERO.server can be access (i) by logging into the docker container, (ii) login to the server from the omero.cli, (iii) administrating data, users and group management via OMERO.web. When communicating with the server, the OS users and OMERO users must be distinguished.
 
 #### **Login to the OMERO.server docker container**
 You can manipulate the OMERO.server settings directly on the server. 
 ```
 docker exec -it -u root <omero.server-container-id> /bin/bash
 ```
-You might need to check the user mask, with the command `umask`, or the variable 'omero_server_datadir_managedrepo_mode' in the config file _/opt/setup/roles/ome.omero_server/defaults/main.yml_. 
+You might need to check the user mask, with the command `umask`, or the variable 'omero_server_datadir_managedrepo_mode' in the config file _/opt/setup/roles/ome.omero_server/defaults/main.yml_. If you are in brutal mood, you can delete images or their symlinks in the _/OMERO/ManagedRepository/user_ folder.  
 
 #### **Login to the OMERO.server using the OMERO.cli**
-OME Team provides a command line interface as a client with specific `omero` commands . The command line shall be installed in a virtual environment:
+OME Team provides a  a client 'command line interface' with specific `omero` commands. The command line shall be installed in a virtual environment:
 ```
 conda create -n new-env -c ome python=3.6 zeroc-ice36-python omero-py
 conda activate new-env
 ```
   
-Specifically, in the DKFZ cluster, on the worker node bsub01.lsf.dkfz.de, I installed the OMERO.cli as:
+Specifically for the DKFZ cluster, I installed OMERO.cli on the worker node bsub01.lsf.dkfz.de as:
 ```
 cd /omics/groups/OE0606/internal/hanka
 module load anaconda3/2019.07
@@ -68,21 +68,20 @@ omero [ -u | -g | -w ] [ user | group | password ]  login
 The prompt will ask for the Servername (i.e. IP address of the OpenStack VM), username and password. 
 
 #### **OMERO.web as an administration tool**
-The OMERO.web graphical interface enables to manage the data, group and users permissions ([The OME Guide](https://omero-guides.readthedocs.io/en/latest/introduction/docs/group-user-management.html)). The adjustments made OMERO.web are visible in the client OMERO.cli. 
+The OMERO.web graphical interface enables to manage data, group and users permissions ([The OME Guide](https://omero-guides.readthedocs.io/en/latest/introduction/docs/group-user-management.html)). The adjustments made OMERO.web are visible in the client OMERO.cli. 
 I am offering you some of my favourite commands: `omero admin diagnostics`, `omero admin restart`, `omero user list`, `omero group list`, `omero fs images`, `omero config get`. 
 
-Finally, to log into the Docker omero-server container, please use:
+To log into the Docker omero-server container, please use:
 ```
 docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero
 ```
 ## **Data Management**
 #### **Concept of Groups and Users**
-The OME Team introduces its own concept of user, groups and permission systems. It is nicely discribed in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
-When communicating with the server, the OS users and OMERO users must be distinguished.
+The OME Team introduces its own concept of user, groups and permission systems. It is nicely described in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
 
 
 #### **Data loading into the OMERO instance**
-There are two ways how you can enrich your OMERO.Server with data. The images might be either stored on the OMERO.server, or linked to it. 
+You can enrich your OMERO.server with data with copying and storing the images on the OMERO.server, or creating symlinks to them. 
 
 ###### **Classical import**
 
@@ -96,23 +95,23 @@ The preferred way is to create soft/hard links to the stored files. You need the
 The mask (umask) must be set to 002. 
 It is recommended that you create the role "in-place importer" with [restricted admin rights](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/restricted-admins.html) within the desired group of users. 
 
-The omero syntax within the omero.cli would be: 
+The omero syntax of omero.cli would be: 
 ```
 DID=$(omero obj new Dataset name=new-directory)
 omero import -d $DID -transfer=ln_s <directory/file>
 ```
  
 
-The in-place import must be done on the OMERO server. I the OMERO role 'importer' would own the. data in the omero.web.
+The in-place import must be initiated from the OMERO.server. Here, the OS-user 'omero-server' logs into the DOcker container and the OMERO role 'importer' would import the data for himself. 
 ```
 docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s importer@localhost /PATH/
 ```
 
-Our data are internally stored at: @bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_. )
+Our data of interest are internally stored at: dfkz-user@bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_.
 
-Each import creates on the server new directories in _/OMERO/ManagedRepository/_. I checked the if new fiels were linked by listing out the directory content and comparing the size. The size of a symlink is about 4.0 kB, one image can be >1 GB large.  
+Each import creates new directories in the _/OMERO/ManagedRepository/_ folder. A simply check is to list out the content of the directory or  compare the size of created files. The size of a symlink folder is about 4.0 kB, one image can be >1 GB large.  
 
-In case if needed, consider raising an issue on the [Image Forum](https://forum.image.sc/), such as [Docker and in-place import](https://forum.image.sc/t/docker-image-for-in-place-import/64743/2).
+
 
 
 
@@ -175,4 +174,4 @@ The golden resource for all information about OMERO services is [docs.openmicros
 [The OME Guide](https://omero-guides.readthedocs.io/en/latest/index.html) serves as a cookbook for using the OMERO CLI and omero.web graphical interface. A lot of useful developers' notes are hidden in the README.md files, my favourite was <omero.server-docker-container>/opt/setup/roles/ome.omero_server/README.md.     
 
 ## **Image.forum.sc**
-The Image Forum offers lots of hints with known OMERO errors. You catch here the people from OME Team, namely omero software architect Josh Moore, or developers Sebastien Besson and Petr Walcyzsko.
+The Image Forum offers lots of hints with known OMERO errors. You catch here the people from OME Team, namely omero software architect Josh Moore, or developers Sebastien Besson and Petr Walcyzsko. In case if needed, consider raising an issue on the [Image Forum](https://forum.image.sc/), such as [Docker and in-place import](https://forum.image.sc/t/docker-image-for-in-place-import/64743/2).
