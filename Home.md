@@ -18,26 +18,26 @@ Select an appropriate OpenStack image (i.e. Ubuntu-20.04-LTS-DKFZ) with recommen
 The version OMERO 5.6.3 (as of 14.3.2022) should be considered. 
 
 
-The installation was accomplished using the composed docker image [docker-example-omero](https://github.com/ome/docker-example-omero) written by JOsh Moore from the [OME Team](https://www.openmicroscopy.org/teams/). 
+The installation was accomplished using [docker-example-omero](https://github.com/ome/docker-example-omero) written by Josh Moore from the [OME Team](https://www.openmicroscopy.org/teams/). 
 
 The _docker-compose_ image includes three other images: 
 * omero-server,
 * postgres database,
 * omero-web.
 
-Before starting the service, additional environmental variables might be defined in _filename.env_ stored under _docker-example-omero/_. 
  
 OMERO.server is listening on the standard OMERO ports 4063 and 4064. OMERO.web is listening on the port 4080 (http://localhost:4080/).
 Log in as user `root` with the password `omero`. The initial password can be changed in _docker-compose.yml_.
+
+Before starting the service, additional environmental variables might be defined in _filename.env_ stored under _docker-example-omero/_. 
 
 The installation itself is straightforward. Nevertheless, custom adjustments might be needed to make all functionalities available. 
 
 
 ## **OMERO Administration**
 #### **Communication with OMERO**
-Basically, three possibilities are offered to administrate OMERO services. 
-The OMERO.server can be access (i) by logging into the docker container, (ii) login to the server from the omero.cli. 
-Next, (iii) the data, users and group management can be administrated through GUI of OMERO.web. Each use case implies a different approach. 
+Three interfaces are offered by the OME Team to administrate OMERO services. 
+The OMERO.server can be access (i) by logging into the docker container, (ii) login to the server from the omero.cli, (iii) administrating data, users and group management via OMERO.web. Using  implies a different approach. 
 
 #### **Login to the OMERO.server docker container**
 You can manipulate the OMERO.server settings directly on the server. 
