@@ -5,7 +5,8 @@ OMERO is a general, fairly colloquial and universally-used term for an imaging p
 
 ### Internal vs. external users
 There has been on ongoing discussion how to enable to external users the access to DKFZ-internally stored data.
-I incline to the solution that two servers shall be installed for the group's needs, one under the DKFZ's VPN and one behind the firewall. It is possible to use the VMs under Openstack or VMware. The implementation must be supervised by Claudia Galuschka (ITCF) and coordinated by Christian Schmidt.   
+I incline to the solution that the group's needs shall be satisfied by two OMERO servers. One server (let's call it 'omero-dev') might be used for the group only. It shall be installed in OpneStack VMs under the DKFZ's VP and be interlinked with all group's data. 
+The second server, the 'omero-external', shall be set behind the firewall. It can be installed in the Openstack or VMware VMs. The implementation of the external server hasn't been brought to agreement with ITCF yet. Please liaise with Claudia Galuschka (Manager of ITCF) and Christian Schmidt (coordinator of German-wide OMERO projects).   
 
 ## OMERO installations
 The guide describes how to install OMERO in OpenStack VMs provided by DKFZ. It is not meant to be transferable to other environments. 
