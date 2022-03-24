@@ -101,7 +101,7 @@ If the transfer of links onto the server does not work, consider raising an issu
 
 
 #### **Concept of Groups and Users**
-The OME Team introduces a concept of user, groups and permission systems, as published in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
+The OME Team introduces its own concept of user, groups and permission systems. It is nicely discribed in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
 
 ## **Maintenance of OMERO.server**
 #### **The downtime of VM**
@@ -143,6 +143,7 @@ psql -U omero
 ```
 You can get the description of tables, groups, views, schemas by: `\h`, `\d`, `\dg`, `\dt`, `\du`, `\dv`, `\copy [FILE]`. 
 
+I liked to query the database with: `\d annotation;` and `select id, discriminator, ns, textValue, file from annotation;`. 
 For more details, please refer to the [postgres docs](https://www.postgresql.org/docs/current/index.html).
 
 
