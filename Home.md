@@ -110,6 +110,7 @@ docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bi
 
 Our data are internally stored at: @bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_. )
 
+Each import creates on the server new directories in _/OMERO/ManagedRepository/_. I checked the if new fiels were linked by listing out the directory content and comparing the size. The size of a symlink is about 4.0 kB, one image can be >1 GB large.  
 
 In case if needed, consider raising an issue on the [Image Forum](https://forum.image.sc/), such as [Docker and in-place import](https://forum.image.sc/t/docker-image-for-in-place-import/64743/2).
 
