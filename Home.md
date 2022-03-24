@@ -73,13 +73,17 @@ I am offering you some of my favourite commands: `omero admin diagnostics`, `ome
 
 Finally, to log into the Docker omero-server container, please use:
 ```
-docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s ubuntu@localhost /PATH/
+docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero
 ```
 ## **Data Management**
-There are two ways how you can enrich your OMERO.Server with data. The images might be either stored on the OMERO.server, or linked to it. 
+#### **Concept of Groups and Users**
+The OME Team introduces its own concept of user, groups and permission systems. It is nicely discribed in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
+When communicating with the server, the OS users and OMERO users must be distinguished.
 
 
 #### **Data loading into the OMERO instance**
+There are two ways how you can enrich your OMERO.Server with data. The images might be either stored on the OMERO.server, or linked to it. 
+
 ###### **Classical import**
 
 The 'classical way' is to copy your data onto the server's storage space if enough volume is mounted to your server. Navigate to the directory  with stored data and initialised the import from the omero.cli. 
@@ -92,16 +96,25 @@ The preferred way is to create soft/hard links to the stored files. You need the
 The mask (umask) must be set to 002. 
 It is recommended that you create the role "in-place importer" with [restricted admin rights](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/restricted-admins.html) within the desired group of users. 
 
-Navigate to your data storage (@bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_), initiate the omero.cli, log in to the server as <importer>, define a new dataset and create links between the server and your images. 
+The omero syntax within the omero.cli would be: 
 ```
 DID=$(omero obj new Dataset name=new-directory)
 omero import -d $DID -transfer=ln_s <directory/file>
-``` 
-If the transfer of links onto the server does not work, consider raising an issue on the [Image Forum](https://forum.image.sc/).
+```
+ 
+
+The in-place import must be done on the OMERO server. I the OMERO role 'importer' would own the. data in the omero.web.
+```
+docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s importer@localhost /PATH/
+```
+
+Our data are internally stored at: @bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_. )
 
 
-#### **Concept of Groups and Users**
-The OME Team introduces its own concept of user, groups and permission systems. It is nicely discribed in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org] (https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
+In case if needed, consider raising an issue on the [Image Forum](https://forum.image.sc/), such as [Docker and in-place import](https://forum.image.sc/t/docker-image-for-in-place-import/64743/2).
+
+
+
 
 ## **Maintenance of OMERO.server**
 #### **The downtime of VM**
