@@ -102,12 +102,13 @@ omero import -d $DID -transfer=ln_s <directory/file>
 ```
  
 
-The in-place import must be initiated from the OMERO.server. Here, the OS-user 'omero-server' logs into the DOcker container and the OMERO role 'importer' would import the data for himself. 
+The in-place import must be initiated from the OMERO.server. Here, the OS-user 'omero-server' logs into the Docker container and the OMERO role 'importer' would import the data for himself. 
 ```
 docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s importer@localhost /PATH/
 ```
 
-Our data of interest are internally stored at: dfkz-user@bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_.
+Our data of interest are internally stored at: dfkz-user@bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_. If you like to link them, [mount](https://github.com/ome/docker-example-omero/blob/80aeae45bee8e9cef1df18c109de215277e654b9/docker-compose.yml#L31-L32) our internal storage as volume to the Docker container. Please see the discussion on [Image.forum.sc](https://forum.image.sc/t/docker-image-for-in-place-import/64743/7).
+
 
 Each import creates new directories in the _/OMERO/ManagedRepository/_ folder. A simply check is to list out the content of the directory or  compare the size of created files. The size of a symlink folder is about 4.0 kB, one image can be >1 GB large.  
 
