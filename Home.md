@@ -75,6 +75,8 @@ To log into the Docker omero-server container, please use:
 ```
 docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero
 ```
+
+
 ## **Data Management**
 #### **Concept of Groups and Users**
 The OME Team introduces its own concept of user, groups and permission systems. It is nicely described in [Burel et al. 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4602067/pdf/335_2015_Article_9587.pdf) and written down in [docs.openmicroscopy.org](https://docs.openmicroscopy.org/omero/5.6.3/sysadmins/server-permissions.html).
@@ -101,7 +103,6 @@ DID=$(omero obj new Dataset name=new-directory)
 omero import -d $DID -transfer=ln_s <directory/file>
 ```
  
-
 The in-place import must be initiated from the OMERO.server. Here, the OS-user 'omero-server' logs into the Docker container and the OMERO role 'importer' would import the data for himself. 
 ```
 docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bin/omero import -s importer@localhost /PATH/
@@ -109,11 +110,7 @@ docker exec -ti -u omero-server <container-ID> /opt/omero/server/OMERO.server/bi
 
 Our data of interest are internally stored at: dfkz-user@bsub01.lsf.dkfz.de: _/omics/odcf/analysis/OE0606_projects/pancancer_histopathology/data/_. If you like to link them, [mount](https://github.com/ome/docker-example-omero/blob/80aeae45bee8e9cef1df18c109de215277e654b9/docker-compose.yml#L31-L32) our internal storage as volume to the Docker container. Please see the discussion on [Image.forum.sc](https://forum.image.sc/t/docker-image-for-in-place-import/64743/7).
 
-
 Each import creates new directories in the _/OMERO/ManagedRepository/_ folder. A simply check is to list out the content of the directory or  compare the size of created files. The size of a symlink folder is about 4.0 kB, one image can be >1 GB large.  
-
-
-
 
 
 
@@ -121,15 +118,17 @@ Each import creates new directories in the _/OMERO/ManagedRepository/_ folder. A
 #### **The downtime of VM**
 Yes, it can happen. Nevertheless, my two OpenStack instances were stable for seven weeks, the institutional one for four months.
 
+
 #### **The downtime of Docker containers**
-The Docker daemon might accidentally disappear, what causes the breakdown of the containers. You can [live-restore](https://docs.docker.com/config/containers/live-restore/) the containers by restarting them.
+The Docker daemon might accidentally disappear, what causes the breakdown of containers. You can [live-restore](https://docs.docker.com/config/containers/live-restore/) them by a restart. The directory tree of an OMERO instance will renew after the restart, not the thumbnails. 
+
 
 #### **Floating IPs**
 Each OpenStack VM gets allocated a unique Floating IP. In case of a shutdown, the Floating IP can be transferred between the lost and newly created VM. A user shall reconnect to the service using the same IP address without noticing any change. 
 Each Floating IP also has a registered hostname on the nameserver, in the form vm-aaa-bbb.cloud.dkfz-heidelberg.de, where aaa and bbb are the 3rd and 4th Octet of the IP-Address. You can request custom DNS-Aliases for a Floating IP in the Zone cloud-app.dkfz.de (eg.: my-name.cloud-app.dkfz.de).
 
 #### **Backup**
-You shall keep a copy of fine-tuned Dockr-compose image, the server data directory /OMERO, and the postgres directory /var/lib/postgresql/data. 
+You shall keep a copy of your fine-tuned docker-compose image, the server data directory _/OMERO_, and the postgres directory _/var/lib/postgresql/data_. 
 
 Docker copies automatically the containers' content to the directory _/var/lib/docker/_,  _var/lib/docker/volumes/docker-example-omero_omero/_data/ManagedRepository/_ resp. at the local machine. The size of the directory _/var/lib/docker/_ might rise infinitively. You can clean up the unused Docker volumes and images by:
 ```
@@ -145,7 +144,7 @@ docker network prune
 
 ## **Postgres Database**
 #### **Useful commands**
-The OMERO server requires a connection to the postgres database. It is setup automatically when docker-compose image is launched. 
+The OMERO server requires a connection to the postgres database. It is setup automatically when the docker-compose image is launched. 
 The database can be found in a separate Docker container (password: postgres).  
 
 ```
@@ -155,22 +154,20 @@ The omero layer is sourced by:
 ```
 psql -U omero
 ```
-You can get the description of tables, groups, views, schemas by: `\h`, `\d`, `\dg`, `\dt`, `\du`, `\dv`, `\copy [FILE]`. 
+You can get the description of tables, groups, views, schemas by: `\h`, `\d`, `\dg`, `\dt`, `\du`, `\dv`. 
 
 I liked to query the database with: `\d annotation;` or `select id, discriminator, ns, textValue, file from annotation;`. 
 For more details, please refer to the [postgres docs](https://www.postgresql.org/docs/current/index.html).
 
 
 
-
-
-
 ## **Annotations in OMERO** 
-If a user creates a ROI / annotation in OMERO.web, it is stored in the postgres database.
-For tips how to work with annotations, look for comments at [forum.image.sc](https://forum.image.sc/t/roi-annotation-format-for-omero/64630/8) and the package [ezomero](https://github.com/TheJacksonLaboratory/ezomero).
+All annotations / ROIs created in OMERO.web are stored in the postgres database.
+Recently, a new packages [ezomero](https://github.com/TheJacksonLaboratory/ezomero) was introduced. [Look it up!](https://forum.image.sc/t/roi-annotation-format-for-omero/64630/8)
+
 
 ## **Annotations in QuPath** 
-An another way, how to annotate the images, might be using the program [QuPath](https://omero-guides.readthedocs.io/en/latest/qupath/docs/qupath.html#save-detection-rois-using-ome-omero-roitool). QuPath was developed for digital pathology, it can visualise the images when OMERO urls are provided to it. 
+The program [QuPath](https://omero-guides.readthedocs.io/en/latest/qupath/docs/qupath.html#save-detection-rois-using-ome-omero-roitool) by unexperienced users to annotate the slides. QuPath was developed for digital pathology. It communicates well with the OMERO.server. It can visualise images managed by the OMERO.server given the image urls. 
 
 
 ## **OME Docs**
